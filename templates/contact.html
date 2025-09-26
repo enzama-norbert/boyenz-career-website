@@ -5,56 +5,114 @@
 {% block content %}
 <div class="container py-5">
     <div class="row">
-        <div class="col-lg-8 mx-auto">
-            <h1 class="text-center mb-5">Contact Me</h1>
+        <div class="col-lg-10 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="mb-4">Let's Connect</h1>
+                <p class="lead">Ready to discuss opportunities, collaborations, or just have a chat about technology?</p>
+            </div>
             
-            <div class="row">
-                <div class="col-lg-6 mb-4">
+            <div class="row g-5">
+                <div class="col-lg-6">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title">Get In Touch</h5>
-                            <p class="card-text">I'm always open to discussing new opportunities, collaborations, or just connecting with fellow professionals in the tech industry.</p>
-                            
-                            <div class="contact-info">
-                                <div class="mb-3">
-                                    <strong>Professional Interests:</strong>
-                                    <ul class="mt-2">
-                                        <li>Software Development</li>
-                                        <li>Web Applications</li>
-                                        <li>Technology Innovation</li>
-                                        <li>Team Collaboration</li>
-                                    </ul>
+                            <h4 class="card-title mb-4">Send Me a Message</h4>
+                            <form id="contactForm">
+                                <!-- Honeypot field for spam prevention -->
+                                <input type="text" name="website" style="display:none;" tabindex="-1" autocomplete="off">
+                                
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Name *</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
                                 </div>
                                 
-                                <div class="mb-3">
-                                    <strong>Available for:</strong>
-                                    <ul class="mt-2">
-                                        <li>Project Collaborations</li>
-                                        <li>Professional Networking</li>
-                                        <li>Technical Discussions</li>
-                                        <li>Career Opportunities</li>
-                                    </ul>
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
                                 </div>
-                            </div>
+                                
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject" name="subject" placeholder="What's this about?">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Message *</label>
+                                    <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Tell me about your project, opportunity, or just say hello!"></textarea>
+                                    <div class="invalid-feedback">Please enter your message.</div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    <span class="btn-text">Send Message</span>
+                                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                    </svg>
+                                </button>
+                            </form>
+                            
+                            <div id="alertContainer" class="mt-4"></div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="col-lg-6 mb-4">
+                <div class="col-lg-6">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title">Let's Connect</h5>
-                            <p class="card-text">Feel free to reach out through your preferred method of communication. I aim to respond to all professional inquiries promptly.</p>
+                            <h4 class="card-title mb-4">Get In Touch</h4>
+                            <p class="card-text mb-4">I'm always excited to connect with fellow professionals, discuss new opportunities, or collaborate on interesting projects.</p>
                             
-                            <div class="contact-methods">
-                                <div class="alert alert-info">
-                                    <h6>Professional Contact</h6>
-                                    <p class="mb-0">This career website serves as my professional portfolio. For direct contact information, please refer to my professional profiles or reach out through appropriate professional channels.</p>
+                            <div class="contact-info">
+                                <div class="mb-4">
+                                    <h6 class="fw-bold mb-3">Professional Interests</h6>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span class="badge bg-primary">Software Development</span>
+                                        <span class="badge bg-primary">Web Applications</span>
+                                        <span class="badge bg-primary">Technology Innovation</span>
+                                        <span class="badge bg-primary">Team Collaboration</span>
+                                    </div>
                                 </div>
                                 
-                                <div class="mt-4">
-                                    <h6>Response Time</h6>
-                                    <p class="small text-muted">I typically respond to professional inquiries within 24-48 hours during business days.</p>
+                                <div class="mb-4">
+                                    <h6 class="fw-bold mb-3">Available For</h6>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">
+                                            <svg class="icon me-2" style="color: var(--primary-500);" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                            Project Collaborations
+                                        </li>
+                                        <li class="mb-2">
+                                            <svg class="icon me-2" style="color: var(--primary-500);" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                            Professional Networking
+                                        </li>
+                                        <li class="mb-2">
+                                            <svg class="icon me-2" style="color: var(--primary-500);" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                            Technical Discussions
+                                        </li>
+                                        <li class="mb-2">
+                                            <svg class="icon me-2" style="color: var(--primary-500);" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                            </svg>
+                                            Career Opportunities
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert alert-info">
+                                    <div class="d-flex align-items-start">
+                                        <svg class="icon me-2 mt-1" style="color: var(--primary-600);" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                                        </svg>
+                                        <div>
+                                            <h6 class="mb-2">Response Time</h6>
+                                            <p class="mb-0 small">I typically respond to professional inquiries within 24-48 hours during business days.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -62,8 +120,9 @@
                 </div>
             </div>
             
-            <div class="text-center mt-4">
-                <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+            
+            <div class="text-center mt-5">
+                <a href="{{ url_for('home') }}" class="btn btn-secondary">← Back to Home</a>
             </div>
         </div>
     </div>

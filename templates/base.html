@@ -3,37 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional career website of Enzama - Software Developer & Technology Enthusiast">
+    <meta property="og:title" content="Enzama - Career Website">
+    <meta property="og:description" content="Professional portfolio showcasing experience, skills, and achievements in technology">
+    <meta property="og:type" content="website">
     <title>{% block title %}Enzama - Career Website{% endblock %}</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
         <div class="container">
             <a class="navbar-brand" href="{{ url_for('home') }}">Enzama</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+                        <a class="nav-link{% if request.endpoint == 'home' %} active{% endif %}" href="{{ url_for('home') }}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('about') }}">About</a>
+                        <a class="nav-link{% if request.endpoint == 'about' %} active{% endif %}" href="{{ url_for('about') }}">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('experience') }}">Experience</a>
+                        <a class="nav-link{% if request.endpoint == 'experience' %} active{% endif %}" href="{{ url_for('experience') }}">Experience</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+                        <a class="nav-link{% if request.endpoint == 'contact' %} active{% endif %}" href="{{ url_for('contact') }}">Contact</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <main>
+    <main id="main-content">
         {% block content %}{% endblock %}
     </main>
 
@@ -44,5 +58,16 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Enhanced navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });\n        \n        // Contact form handling\n        document.addEventListener('DOMContentLoaded', function() {\n            const contactForm = document.getElementById('contactForm');\n            if (contactForm) {\n                contactForm.addEventListener('submit', function(e) {\n                    e.preventDefault();\n                    \n                    // Check honeypot field\n                    if (contactForm.website.value) {\n                        return; // Spam detected\n                    }\n                    \n                    // Basic validation\n                    const name = contactForm.name.value.trim();\n                    const email = contactForm.email.value.trim();\n                    const message = contactForm.message.value.trim();\n                    \n                    if (!name || !email || !message) {\n                        showAlert('Please fill in all required fields.', 'danger');\n                        return;\n                    }\n                    \n                    // Email validation\n                    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n                    if (!emailRegex.test(email)) {\n                        showAlert('Please enter a valid email address.', 'danger');\n                        return;\n                    }\n                    \n                    // Submit form\n                    const submitBtn = contactForm.querySelector('button[type=\"submit\"]');\n                    const originalText = submitBtn.innerHTML;\n                    submitBtn.innerHTML = '<span class=\"spinner-border spinner-border-sm me-2\" aria-hidden=\"true\"></span>Sending...';\n                    submitBtn.disabled = true;\n                    \n                    fetch('/contact', {\n                        method: 'POST',\n                        headers: {\n                            'Content-Type': 'application/json',\n                        },\n                        body: JSON.stringify({\n                            name: name,\n                            email: email,\n                            subject: contactForm.subject.value.trim(),\n                            message: message\n                        })\n                    })\n                    .then(response => response.json())\n                    .then(data => {\n                        if (data.success) {\n                            showAlert('Thank you! Your message has been sent successfully. I\\'ll get back to you soon.', 'success');\n                            contactForm.reset();\n                        } else {\n                            showAlert('There was an error sending your message. Please try again.', 'danger');\n                        }\n                    })\n                    .catch(error => {\n                        showAlert('There was an error sending your message. Please try again.', 'danger');\n                    })\n                    .finally(() => {\n                        submitBtn.innerHTML = originalText;\n                        submitBtn.disabled = false;\n                    });\n                });\n                \n                function showAlert(message, type) {\n                    const alertContainer = document.getElementById('alertContainer');\n                    if (alertContainer) {\n                        alertContainer.innerHTML = `\n                            <div class=\"alert alert-${type} alert-dismissible fade show\" role=\"alert\">\n                                ${message}\n                                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\" aria-label=\"Close\"></button>\n                            </div>\n                        `;\n                    }\n                }\n            }\n        });
+    </script>
 </body>
 </html>
