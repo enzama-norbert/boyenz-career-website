@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - Enzama{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-5">Contact Me</h1>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Get In Touch</h5>
+                            <p class="card-text">I'm always open to discussing new opportunities, collaborations, or just connecting with fellow professionals in the tech industry.</p>
+                            
+                            <div class="contact-info">
+                                <div class="mb-3">
+                                    <strong>Professional Interests:</strong>
+                                    <ul class="mt-2">
+                                        <li>Software Development</li>
+                                        <li>Web Applications</li>
+                                        <li>Technology Innovation</li>
+                                        <li>Team Collaboration</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <strong>Available for:</strong>
+                                    <ul class="mt-2">
+                                        <li>Project Collaborations</li>
+                                        <li>Professional Networking</li>
+                                        <li>Technical Discussions</li>
+                                        <li>Career Opportunities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Let's Connect</h5>
+                            <p class="card-text">Feel free to reach out through your preferred method of communication. I aim to respond to all professional inquiries promptly.</p>
+                            
+                            <div class="contact-methods">
+                                <div class="alert alert-info">
+                                    <h6>Professional Contact</h6>
+                                    <p class="mb-0">This career website serves as my professional portfolio. For direct contact information, please refer to my professional profiles or reach out through appropriate professional channels.</p>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <h6>Response Time</h6>
+                                    <p class="small text-muted">I typically respond to professional inquiries within 24-48 hours during business days.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

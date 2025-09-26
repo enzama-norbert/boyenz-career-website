@@ -1,0 +1,86 @@
+/* Custom styles for Enzama Career Website */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.card {
+    transition: transform 0.2s ease-in-out;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.timeline .card {
+    position: relative;
+    margin-left: 20px;
+}
+
+.timeline .card::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    background: #007bff;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px #007bff;
+}
+
+.timeline .card:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 32px;
+    width: 2px;
+    height: calc(100% + 20px);
+    background: #dee2e6;
+}
+
+.contact-info ul {
+    padding-left: 20px;
+}
+
+.contact-methods {
+    margin-top: 20px;
+}
+
+footer {
+    margin-top: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section .col-lg-6 {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .timeline {
+        margin-left: 0;
+    }
+    
+    .timeline .card {
+        margin-left: 0;
+    }
+    
+    .timeline .card::before,
+    .timeline .card::after {
+        display: none;
+    }
+}
